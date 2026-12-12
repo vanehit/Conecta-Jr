@@ -140,105 +140,128 @@ main {
 // ===========================
 
 .hero-banner {
-  background:
-    radial-gradient(
-      ellipse 56% 72% at 58% 52%,
-      rgba(10, 15, 24, 0.78) 0%,
-      rgba(10, 15, 24, 0.48) 58%,
-      rgba(10, 15, 24, 0.14) 100%
-    ),
-    linear-gradient(
-      90deg,
-      rgba(10, 15, 24, 0.18) 0%,
-      rgba(10, 15, 24, 0.34) 55%,
-      rgba(10, 15, 24, 0.22) 100%
-    ),
-    url("/images/banner.png") no-repeat center center;
-  background-size: cover;
+  color: #f8fafc;
   min-height: calc(100vh - 80px);
-  padding: 6rem 3rem;
+  padding: 3rem 2.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: $text-light;
   position: relative;
-
-  .hero-content {
-    position: relative;
-    z-index: 2;
-  }
-
-  .hero-text-inner {
-    background: transparent;
-    backdrop-filter: none;
-    padding: 0;
-    border: 0;
-    box-shadow: none;
-
-    h1,
-    p {
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
-    }
-  }
+  background:
+    linear-gradient(
+      180deg,
+      rgba(15, 23, 42, 0.22) 0%,
+      rgba(15, 23, 42, 0.34) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(248, 250, 252, 0.72) 0%,
+      rgba(248, 250, 252, 0.56) 55%,
+      rgba(248, 250, 252, 0.42) 100%
+    ),
+    url("/images/banner.png") no-repeat center center;
+  background-size: cover;
 }
 
 .hero-content {
-  max-width: 1200px;
+  max-width: 1080px;
   width: 100%;
+  margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(220px, 320px) 1fr;
-  gap: 4rem;
+  grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+  gap: 3.5rem;
   align-items: center;
+  justify-items: center;
   position: relative;
   z-index: 2;
 }
 
-.hero-logo img {
-  max-width: 220px;
-  opacity: 0.7;
-  height: auto;
+.hero-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+
+  img {
+    max-width: 230px;
+    width: 100%;
+    height: auto;
+    opacity: 0.96;
+    filter: brightness(0.08) contrast(1.2)
+      drop-shadow(0 8px 18px rgba(15, 23, 42, 0.2));
+  }
 }
 
 .hero-text {
-  max-width: 560px;
+  width: 100%;
+  max-width: 600px;
+  justify-self: start;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
   text-align: left;
 
   h1 {
-    letter-spacing: 0.03em;
-    font-size: clamp(2.5rem, 5vw, 3.8rem);
+    color: #ffffff;
+    letter-spacing: -0.015em;
+    font-size: clamp(2.3rem, 4.4vw, 3.45rem);
     font-weight: 800;
+    line-height: 1.08;
+    margin-bottom: 1rem;
+    text-shadow:
+      0 2px 6px rgba(2, 6, 23, 0.92),
+      0 10px 28px rgba(2, 6, 23, 0.68);
   }
 
   p {
-    line-height: 1.6;
-    font-size: clamp(1.1rem, 2.5vw, 1.3rem);
-    opacity: 0.9;
+    color: #f8fafc;
+    font-weight: 500;
+    line-height: 1.55;
+    font-size: clamp(1rem, 1.8vw, 1.16rem);
+    margin-bottom: 0.85rem;
+    text-shadow:
+      0 1px 4px rgba(2, 6, 23, 0.95),
+      0 6px 18px rgba(2, 6, 23, 0.65);
+  }
+
+  .hero-subtitle {
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  strong {
+    color: #ffffff;
+    font-weight: 700;
   }
 }
 
 .hero-text-inner {
-  max-width: 520px;
+  width: 100%;
+  max-width: 560px;
+  background: transparent;
+  backdrop-filter: none;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
 }
 
 .hero-note {
   margin-top: 12px;
-  font-size: 0.85rem;
-  opacity: 0.7;
+  margin-bottom: 0 !important;
+  font-size: 0.88rem !important;
+  color: #e2e8f0 !important;
 }
 
 .hero-cta {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
-  margin-top: 1rem;
+  margin-top: 1.15rem;
   justify-content: flex-start;
 
   a {
     padding: 0.75rem 1.75rem;
     border-radius: 999px;
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
     transition: all 0.25s ease;
   }
@@ -246,23 +269,47 @@ main {
   .primary {
     background: #4ade80;
     color: #0f172a;
+    box-shadow: 0 8px 22px rgba(2, 6, 23, 0.35);
 
     &:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(66, 235, 153, 0.35);
+      box-shadow: 0 12px 26px rgba(74, 222, 128, 0.45);
     }
   }
 
   .secondary {
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    color: white;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(2, 6, 23, 0.35);
 
     &:hover {
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(15, 23, 42, 0.92);
     }
   }
 }
 
+@media (max-width: 860px) {
+  .hero-banner {
+    padding: 4.5rem 1.25rem 3rem;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .hero-text,
+  .hero-text-inner {
+    justify-self: center;
+    text-align: center;
+  }
+
+  .hero-cta {
+    justify-content: center;
+  }
+}
 // ===========================
 // Home – Para quién es
 // ===========================

@@ -33,11 +33,12 @@ const HeroBanner = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              Aprendé a programar haciendo
+              Tu espacio para aprender y repasar código
             </motion.h1>
 
             <p className="hero-subtitle">
-              De HTML, CSS y JavaScript a React y MERN.
+              De HTML, CSS y JavaScript a React y MERN, a tu ritmo y en
+              comunidad.
             </p>
 
             <motion.p
@@ -45,14 +46,16 @@ const HeroBanner = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
             >
-              En CONECTA JR aprendés las bases del desarrollo web, practicás con
-              desafíos y construís proyectos paso a paso.
+              Un lugar común creado para que tengas recursos claros a mano,
+              puedas repasar conceptos clave y bajar lo aprendido a proyectos
+              reales.
             </motion.p>
 
             <p className="hero-practice-copy">
-              No se trata solo de mirar tutoriales o memorizar código.{" "}
+              Acá no venís solo a mirar tutoriales.{" "}
               <strong>
-                Escribís, probás, te equivocás, entendés y volvés a intentarlo.
+                Escribís, repasás, te equivocás, entendés y volvés a intentarlo
+                acompañado/a.
               </strong>
             </p>
 
@@ -69,9 +72,10 @@ const HeroBanner = () => {
                 Ver roadmap
               </Link>
             </motion.div>
+
             <p className="hero-note">
-              CONECTA JR es un espacio para aprender desarrollo web de forma
-              práctica.
+              Un punto de encuentro para estudiar, consultar recursos y
+              practicar desarrollo web.
             </p>
           </div>
         </div>
