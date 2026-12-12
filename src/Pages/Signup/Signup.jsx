@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Container, Row, Col, Form, Button, Alert, Spinner } from "react-bootstrap";
 import { Link, useNavigate } from "react-router-dom";
-import "../Styles/styles.scss";
+import "../../Styles/styles.scss";
 
 function Signup() {
   const navigate = useNavigate();
