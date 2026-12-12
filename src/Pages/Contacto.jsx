@@ -41,10 +41,10 @@ function Contacto() {
           <Col md={6}>
             <div className="contact-card rounded-4 shadow-lg p-4">
               <h2 className="text-center mb-3 fw-bold">Sumate a CONECTA JR</h2>
-              
+
               {exito && <Alert variant="success">{exito}</Alert>}
               {error && <Alert variant="danger">{error}</Alert>}
-              
+
               <Form onSubmit={handleSubmit}>
                 <Form.Group className="mb-3">
                   <Form.Label>Nombre</Form.Label>
@@ -80,13 +80,16 @@ function Contacto() {
             </div>
           </Col>
 
-          <Col md={6} className="text-center d-none d-md-block p-4">
+          <Col md={6} className="text-center mt-5 mt-md-0 p-4">
             <h2 className="fw-bold mb-3">¿Te gusta lo que ves?</h2>
             <p className="text-muted fs-5 mb-4">
-              Si te resulta útil el contenido, ¡mandame un mensaje! Al registrarte, te enviaré mis libros y recursos recomendados directamente a tu email.
+              Si te resulta útil el contenido, ¡mandame un mensaje! Al crear tu cuenta gratis podés{" "}
+              <strong>guardar tu progreso en CONECTA LAB</strong> y recibir mi lista curada de libros de estudio, enlaces oficiales y apuntes recomendados.
             </p>
             <div className="d-flex flex-column align-items-center gap-3">
-              <Link to="/signup" className="btn btn-success btn-lg">Registrate y recibí los recursos</Link>
+              <Link to="/signup" className="btn btn-success btn-lg">
+                Registrate y accedé a los recursos
+              </Link>
             </div>
           </Col>
         </Row>
