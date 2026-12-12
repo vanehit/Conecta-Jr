@@ -2,7 +2,6 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import "../../Styles/styles.scss";
-import logo from "../../../public/images/logo-Conecta-jr-icono.png";
 
 const HeroBanner = () => {
   return (
@@ -20,7 +19,10 @@ const HeroBanner = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <img src={logo} alt="Logo Conecta JR" />
+          <img
+            src="/images/logo-Conecta-jr-icono.png"
+            alt="Logo Conecta JR"
+          />
         </motion.div>
 
         {/* TEXTO DERECHA */}
@@ -34,18 +36,24 @@ const HeroBanner = () => {
               Aprendé a programar haciendo
             </motion.h1>
 
-            <p className="hero-subtitle">De HTML, CSS y JavaScript a React y MERN.</p>
+            <p className="hero-subtitle">
+              De HTML, CSS y JavaScript a React y MERN.
+            </p>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
             >
-              En CONECTA JR aprendés las bases del desarrollo web, practicás con desafíos y construís proyectos paso a paso.
+              En CONECTA JR aprendés las bases del desarrollo web, practicás con
+              desafíos y construís proyectos paso a paso.
             </motion.p>
 
             <p className="hero-practice-copy">
-              No se trata solo de mirar tutoriales o memorizar código. <strong>Escribís, probás, te equivocás, entendés y volvés a intentarlo.</strong>
+              No se trata solo de mirar tutoriales o memorizar código.{" "}
+              <strong>
+                Escribís, probás, te equivocás, entendés y volvés a intentarlo.
+              </strong>
             </p>
 
             <motion.div
@@ -62,7 +70,8 @@ const HeroBanner = () => {
               </Link>
             </motion.div>
             <p className="hero-note">
-              CONECTA JR es un espacio para aprender desarrollo web de forma práctica.
+              CONECTA JR es un espacio para aprender desarrollo web de forma
+              práctica.
             </p>
           </div>
         </div>
