@@ -9,6 +9,8 @@ import Signup from "./Pages/Signup/Signup";
 import MainLayout from "./layouts/MainLayout";
 import AuthLayout from "./layouts/AuthLayout";
 import Roadmap from "./Pages/Roadmap";
+import Lab from "./Pages/Lab";
+import LabChallenge from "./Pages/LabChallenge";
 
 function App() {
   return (
@@ -22,6 +24,8 @@ function App() {
           <Route path="/conecta-en-corto" element={<ConectaEnCorto />} />
           <Route path="/roadmap" element={<Roadmap />} />
           <Route path="/contacto" element={<Contacto />} />
+          <Route path="/lab" element={<Lab />} />
+          <Route path="/lab/desafio/:slug" element={<LabChallenge />} />
         </Route>
 
         {/* Layout auth (sin navbar) */}

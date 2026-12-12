@@ -5,6 +5,9 @@ import { GoogleLogin } from "@react-oauth/google";
 import { useAuth } from "../../context/AuthContext.jsx";
 import "../../Styles/styles.scss";
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "https://conectajr-backend.onrender.com";
+
 function Login() {
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [enviando, setEnviando] = useState(false);
@@ -46,24 +49,30 @@ function Login() {
     setError(null);
 
     try {
-      const res = await fetch(
-        "https://conectajr-backend.onrender.com/api/users/login",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formData),
-        },
-      );
+      const res = await fetch(`${API_BASE_URL}/api/users/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
 
-      if (!res.ok) throw new Error("Credenciales inválidas");
+      const data = await res.json().catch(() => ({}));
 
-      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(
+          res.status >= 500
+            ? "Error del servidor al iniciar sesión. Intentá de nuevo."
+            : data.message || "Email o contraseña incorrectos.",
+        );
+      }
 
       login({ token: data.token, userId: data.userId, userName: data.nombre });
-
       redirectAfterLogin();
     } catch (err) {
-      setError("Email o contraseña incorrectos.");
+      setError(
+        err.message === "Failed to fetch"
+          ? "No se pudo conectar con el servidor."
+          : err.message || "Email o contraseña incorrectos.",
+      );
     } finally {
       setEnviando(false);
     }
@@ -73,26 +82,28 @@ function Login() {
     try {
       setError(null);
 
-      const res = await fetch(
-        "https://conectajr-backend.onrender.com/api/users/google-login",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            credential: credentialResponse.credential,
-          }),
-        },
-      );
+      if (!credentialResponse?.credential) {
+        throw new Error("No se recibió la credencial de Google.");
+      }
 
-      if (!res.ok) throw new Error("Error con Google login");
+      const res = await fetch(`${API_BASE_URL}/api/users/google-login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          credential: credentialResponse.credential,
+        }),
+      });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        throw new Error(data.message || "No se pudo iniciar sesión con Google.");
+      }
 
       login({ token: data.token, userId: data.userId, userName: data.nombre });
-
       redirectAfterLogin();
     } catch (err) {
-      setError("No se pudo iniciar sesión con Google.");
+      setError(err.message || "No se pudo iniciar sesión con Google.");
     }
   };
 
@@ -157,12 +168,10 @@ function Login() {
                   )}
                 </button>
 
-                {/* Separador */}
                 <div className="text-center my-4 text-muted small">
                   ───── o continuar con ─────
                 </div>
 
-                {/* Google Login */}
                 <div className="d-flex justify-content-center mb-3">
                   <GoogleLogin
                     onSuccess={handleGoogleSuccess}

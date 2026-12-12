@@ -266,6 +266,156 @@ main {
 }
 
 // ===========================
+// Home – CONecta LAB
+// ===========================
+
+.lab-section {
+  background: $soft-bg;
+  border: 1px solid rgba($accent-color, 0.45);
+}
+
+.lab-eyebrow {
+  color: $primary-color;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.lab-path {
+  color: $primary-color;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.lab-benefits {
+  list-style: none;
+  padding-left: 0;
+
+  li + li {
+    margin-top: 0.5rem;
+  }
+}
+
+.lab-message {
+  background: #ffffff;
+  border-left: 6px solid $accent-color;
+}
+
+// ===========================
+// CONecta LAB
+// ===========================
+
+.lab-page {
+  min-height: calc(100vh - 80px);
+}
+
+.lab-intro,
+.lab-challenge-page {
+  max-width: 1080px;
+}
+
+.lab-progress {
+  max-width: 640px;
+
+  .progress-bar {
+    background-color: $accent-color;
+  }
+}
+
+.lab-concept-card,
+.lab-challenge-card,
+.lab-panel,
+.lab-editor,
+.lab-feedback {
+  background: #ffffff;
+  border: 1px solid rgba($primary-color, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(28, 65, 93, 0.08);
+  padding: 1.5rem;
+}
+
+.lab-concept-card {
+  border-left: 6px solid $accent-color;
+}
+
+.lab-code-example {
+  background: #12283a;
+  border-radius: 10px;
+  color: #e8fcf7;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  padding: 1rem 1.25rem;
+
+  strong {
+    color: #42eb99;
+    font-weight: 400;
+  }
+}
+
+.lab-challenge-card {
+  align-items: center;
+  display: flex;
+  gap: 1.5rem;
+  justify-content: space-between;
+}
+
+.lab-panel-label {
+  color: $primary-color;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.lab-preview-frame {
+  background: #f8faf9;
+  border: 1px solid #dce5e2;
+  border-radius: 10px;
+  min-height: 180px;
+  overflow: hidden;
+
+  iframe {
+    background: #ffffff;
+    border: 0;
+    display: block;
+    height: 180px;
+    width: 100%;
+  }
+}
+
+.lab-editor-surface {
+  border: 1px solid #1d3446;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.lab-feedback {
+  margin-top: 1.5rem;
+
+  &--success {
+    background: #e8fcf7;
+    border-color: rgba($accent-color, 0.8);
+  }
+
+  &--error {
+    background: #fffaf0;
+    border-color: #f3c96b;
+  }
+}
+
+.lab-hint {
+  background: rgba($accent-color, 0.16);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+.lab-upcoming {
+  background: $light-bg;
+  border: 1px dashed rgba($primary-color, 0.3);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+// ===========================
 // Cards
 // ===========================
 
@@ -718,6 +868,11 @@ main {
 
   .btn-conecta {
     width: 100%;
+  }
+
+  .lab-challenge-card {
+    align-items: stretch;
+    flex-direction: column;
   }
 
   .signup-left {

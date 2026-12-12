@@ -31,16 +31,22 @@ const HeroBanner = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-            Sabés programar, pero no sabés cómo llegar a tu primer trabajo.
+              Aprendé a programar haciendo
             </motion.h1>
+
+            <p className="hero-subtitle">De HTML, CSS y JavaScript a React y MERN.</p>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
             >
-            En CONECTA JR ordenás qué estudiar, mejorás tus proyectos y te preparás para entrevistas reales, sin vueltas ni promesas falsas.
+              En CONECTA JR aprendés las bases del desarrollo web, practicás con desafíos y construís proyectos paso a paso.
             </motion.p>
+
+            <p className="hero-practice-copy">
+              No se trata solo de mirar tutoriales o memorizar código. <strong>Escribís, probás, te equivocás, entendés y volvés a intentarlo.</strong>
+            </p>
 
             <motion.div
               className="hero-cta"
@@ -48,12 +54,15 @@ const HeroBanner = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <Link to="/roadmap" className="primary">
-                👉 Empezar mi roadmap junior
+              <Link to="/lab" className="primary">
+                🧪 Entrar a CONECTA LAB
+              </Link>
+              <Link to="/roadmap" className="secondary">
+                Ver roadmap
               </Link>
             </motion.div>
             <p className="hero-note">
-              Creado por una developer junior para acompañar a otros juniors.
+              CONECTA JR es un espacio para aprender desarrollo web de forma práctica.
             </p>
           </div>
         </div>
